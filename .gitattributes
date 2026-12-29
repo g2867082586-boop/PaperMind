@@ -1,3 +1,6 @@
 * -text
 *.command text eol=lf
 *.sh text eol=lf
+demo/web/f2.js binary
+demo/web/runtime.js binary
+demo/web/examples.js binary

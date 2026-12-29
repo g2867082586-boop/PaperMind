@@ -1,0 +1,479 @@
+[
+  {
+    "id": "001",
+    "title": "小数与运算",
+    "truth": [
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          220,
+          946,
+          282
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          761,
+          327,
+          862,
+          380
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          325,
+          1248,
+          465
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          1021,
+          524,
+          1122,
+          577
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          522,
+          1208,
+          662
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          841,
+          721,
+          942,
+          774
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          719,
+          1367,
+          859
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          881,
+          918,
+          982,
+          971
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          916,
+          1248,
+          1056
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          1021,
+          1115,
+          1122,
+          1168
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1113,
+          1326,
+          1253
+        ]
+      },
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          1330,
+          820,
+          1392
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1443,
+          781,
+          1505
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          550,
+          1443,
+          728,
+          1497
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1578,
+          841,
+          1640
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          610,
+          1578,
+          788,
+          1632
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1713,
+          741,
+          1775
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          470,
+          1713,
+          648,
+          1767
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1848,
+          1061,
+          1910
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          790,
+          1848,
+          968,
+          1902
+        ]
+      }
+    ]
+  },
+  {
+    "id": "002",
+    "title": "图形与统计",
+    "truth": [
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          218,
+          1206,
+          643
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          706,
+          821,
+          768
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          510,
+          706,
+          688,
+          760
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          823,
+          981,
+          885
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          590,
+          823,
+          768,
+          877
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          940,
+          1061,
+          1002
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          790,
+          940,
+          968,
+          994
+        ]
+      },
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          1075,
+          1171,
+          1614
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1656,
+          781,
+          1718
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          430,
+          1656,
+          608,
+          1710
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1766,
+          861,
+          1828
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          590,
+          1766,
+          768,
+          1820
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1876,
+          901,
+          1938
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          630,
+          1876,
+          808,
+          1930
+        ]
+      }
+    ]
+  },
+  {
+    "id": "003",
+    "title": "方程与应用",
+    "truth": [
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          215,
+          820,
+          277
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          761,
+          319,
+          862,
+          372
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          317,
+          1188,
+          457
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          801,
+          500,
+          902,
+          553
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          498,
+          1348,
+          638
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          881,
+          681,
+          982,
+          734
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          679,
+          1208,
+          819
+        ]
+      },
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          865,
+          736,
+          927
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          120,
+          964,
+          461,
+          1030
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          125,
+          1044,
+          670,
+          1196
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          783,
+          964,
+          1188,
+          1030
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          788,
+          1044,
+          1333,
+          1196
+        ]
+      },
+      {
+        "kind": "instruction",
+        "bbox": [
+          94,
+          1254,
+          694,
+          1316
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1353,
+          1148,
+          1478
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          184,
+          1491,
+          1214,
+          1612
+        ]
+      },
+      {
+        "kind": "question",
+        "bbox": [
+          116,
+          1656,
+          1148,
+          1781
+        ]
+      },
+      {
+        "kind": "response_slot",
+        "bbox": [
+          184,
+          1794,
+          1214,
+          1915
+        ]
+      }
+    ]
+  }
+]

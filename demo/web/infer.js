@@ -1,7 +1,7 @@
-// Same ONNX decoding as the original 1280 browser branch. It only receives pixels.
+// Offline inference. Only image pixels are sent to the network.
 window.detectPage = (() => {
 let session;
-const size=1280;
+const size=window.pmSize || 1280;
 const bytes=s=>{let str=atob(s),u=new Uint8Array(str.length);for(let i=0;i<str.length;i++)u[i]=str.charCodeAt(i);return u};
 async function start(){
  if(session)return session;
@@ -22,11 +22,12 @@ return async function(im) {
   const pix=c.getImageData(0,0,size,size).data,np=size*size,arr=new Float32Array(np*3);
   for(let i=0;i<np;i++){for(let k=0;k<3;k++)arr[k*np+i]=pix[4*i+k]/255}
   const result=await model.run({image:new ort.Tensor('float32',arr,[1,3,size,size])});
-  const out=result.boxes.data,N=result.boxes.dims[2],rows=[];
+  const tensor=result.detections || result.boxes;
+  const out=tensor.data,N=tensor.dims[2],classes=tensor.dims[1]-4,rows=[];
   for(let i=0;i<N;i++){
-   let k=0;for(let j=1;j<4;j++)if(out[i+(4+j)*N]>out[i+(4+k)*N])k=j;
+   let k=0;for(let j=1;j<classes;j++)if(out[i+(4+j)*N]>out[i+(4+k)*N])k=j;
    let s=out[i+(4+k)*N];if(k===3||s<.05)continue;
-   const x=(out[i]-x0)/ratio,y=(out[i+N]-y0)/ratio,dx=out[i+2*N]/(ratio*2),dy=out[i+3*N]/(ratio*2);
+   const x=(out[i]-x0)*w/rw,y=(out[i+N]-y0)*h/rh,dx=out[i+2*N]*w/(rw*2),dy=out[i+3*N]*h/(rh*2);
    const b=[Math.max(0,x-dx),Math.max(0,y-dy),Math.min(w,x+dx),Math.min(h,y+dy)].map(Math.round);
    if(b[2]>b[0]&&b[3]>b[1])rows.push({c:k,score:s,bbox:b})
   }
