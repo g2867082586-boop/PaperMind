@@ -1,0 +1,15 @@
+课堂展示版使用原分享包的浏览器权重和 20 页图片，另加同一测试集的 402 页作为课堂案例。新增 advance 主模型与同源视觉分支的离线预测。原图内嵌于 web/images 的本地脚本中，目录位置与原附录有所不同。本包不含完整训练代码和全部训练页面。
+
+PaperMind 课程实验分享版
+
+• 浏览器演示使用本项目微调的 YOLO11s 视觉检测器，导出为 ONNX，使用 ONNX Runtime Web 1.17.3 在本机执行。浏览器代码和权重在 web 目录，导出脚本节选存放于 source 目录，训练与导出依赖原研究工程。演示版推理不使用训练库、服务器或外部页面。
+• Ultralytics YOLO，https://github.com/ultralytics/ultralytics 。所用组件的许可文本见 licenses/Ultralytics-AGPL-3.0.txt。
+• Microsoft ONNX Runtime Web，https://github.com/microsoft/onnxruntime/tree/v1.17.3 。相关声明见 licenses/ONNX-LICENSE.txt 和 licenses/ONNX-ThirdPartyNotices.txt。
+• 完整版另用 TorchVision FCOS ResNet50 FPN COCO 预训练骨干、PaddleOCR 3.3.2 和 PP-OCRv5 mobile det / rec。见 licenses/TorchVision.txt、licenses/PaddleOCR.txt 和相关项目的上游许可。
+• 本版选入 21 张 ExamOCRBench Task 2 数学原图、原标注及其衍生的检测标签，训练 10 页、测试 11 页。样本编号和哈希见 samples/manifest.json。原图含手写作答。按课程小组本地研究用途整理，请勿直接公开或上传到第三方服务。
+• 研究还用到 jz315 / Chinese Exam Question Regions 的标注和说明（CC BY 4.0），随包提供划分与用途说明，原图权利另计。HiLEx 用于外部压力测试。以上两个补充来源不提供原图。详见 DATASETS.md。
+https://huggingface.co/datasets/jiangxuhao/ExamOCRBench
+https://huggingface.co/datasets/jiangxuhao/ExamOCRBench/blob/main/LICENSE_DATA.txt
+https://huggingface.co/datasets/ccace/chinese-exam-question-regions
+https://github.com/HiLEx-DLA/HiLEx
+https://creativecommons.org/licenses/by/4.0/
