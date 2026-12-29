@@ -1,0 +1,8 @@
+{
+  "artifacts/loop/F2/detector.pt": "bac6d212c016ba05b0a245c798140f90496e0a08af6354c62f38d3b6b6f66778",
+  "artifacts/loop/F2/rec/best.pdparams": "51494e5fa394e0a7c10584b523f7a2397dde5e4b180c4bcbcb1694fd1e35e8c9",
+  "models/PP-OCRv5_mobile_det_infer/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+  "models/PP-OCRv5_mobile_det_infer/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+  "models/PP-OCRv5_mobile_det_infer/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+  "models/PP-OCRv5_mobile_rec_pretrained.pdparams": "04745475b97a1faf029c7442a4c4421b156249b9395814e509bf4a9804e37750"
+}

@@ -1,5 +1,6 @@
 """One CPU detector and one resident Paddle worker. Serialized to pin request versions."""
 from loop.common import *
+import os
 import torch,cv2,subprocess,threading,numpy as np
 from ultralytics import YOLO
 from ultralytics.utils.nms import non_max_suppression
@@ -23,7 +24,15 @@ class Engine:
         if self.worker:self.worker.stdin.close();self.worker.wait(timeout=15);self.worker=None
     def ocr(self,tag,path):
         if self.worker is None or self.worker.poll()!=None:
-            self.worker=subprocess.Popen([ROOT/'.ocr/bin/python','-u','-m','loop.worker'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+            default = ROOT / ('.ocr/Scripts/python.exe' if os.name == 'nt' else '.ocr/bin/python')
+            # A Unix virtualenv is usually a symlink. Keep its path for Python startup.
+            python = Path(os.environ.get('PAPERMIND_OCR_PYTHON') or default).absolute()
+            if not python.is_file():
+                raise FileNotFoundError(f'OCR Python not found: {python}')
+            self.worker = subprocess.Popen(
+                [python, '-X', 'utf8', '-u', '-m', 'loop.worker'], cwd=ROOT,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding='utf-8',
+            )
         self.worker.stdin.write(json.dumps([tag,str(path)])+'\n');self.worker.stdin.flush()
         for s in self.worker.stdout:
             if s.startswith('PM>'):
@@ -37,11 +46,12 @@ class Engine:
             if tag not in self.models:
                 self.models[tag]=YOLO(paths(tag)[0]).model.float().eval().fuse(verbose=False)
             start=time.perf_counter()
-            im=cv2.imread(str(path),cv2.IMREAD_COLOR|cv2.IMREAD_IGNORE_ORIENTATION)
+            im=cv2.imdecode(np.fromfile(path,dtype=np.uint8),cv2.IMREAD_COLOR|cv2.IMREAD_IGNORE_ORIENTATION)
+            if im is None:raise ValueError(f"Cannot read image: {path}")
             x,meta=prepare(im)
             b=post(self.models[tag](torch.from_numpy(x))[0],meta)
             mid=time.perf_counter()
-            ocr=self.ocr(tag,path)
+            ocr=self.ocr(tag,Path(path).resolve())
             end=time.perf_counter()
             return dict(tag=tag,width=meta[0],height=meta[1],boxes=b.tolist(),lines=ocr,det_ms=(mid-start)*1000,total_ms=(end-start)*1000)
 def latency(tags,ids,name):
